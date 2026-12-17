@@ -1,0 +1,20 @@
+[project]
+name = "desafio-a2a-com-mcp"
+version = "1.0.0"
+description = "A Ponte: servidor MCP de salas e agente A2A que o consome por dentro."
+readme = "README.md"
+requires-python = ">=3.10"
+# Versoes travadas. Sem SDK de provedor de LLM: o agente decide por regra.
+dependencies = [
+    "mcp==2.3.0",                     # SDK oficial do MCP v2 (revisao 2026-07-28)
+    "a2a-sdk[http-server]==1.4.1",    # SDK oficial do A2A v1.0 (binding JSON-RPC)
+]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Nada a empacotar: os dois processos rodam como scripts (servidor-mcp/servidor.py
+# e agente/agente.py). O projeto existe para travar as dependencias.
+py-modules = []
